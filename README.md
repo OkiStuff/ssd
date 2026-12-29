@@ -1,4 +1,6 @@
 # Simple Scene Descriptor Version 1.0 Specification
+**Work in Progress**
+
 **S**imple **S**cene **D**escriptor (**SSD**) is a file format to describe transformations on models to create a 3D scene. SSD is **NOT** a mesh transport format, it does **not** carry mesh data. It **only** carries transformations and tints.
 It is usable in a JSON and binary format. The goal of SSD is to be easy and straightforward to implement (in both directions, import and export). 
 
@@ -258,3 +260,4 @@ Lastly, the RGBA color space in SSD is sRGB-encoded with the alpha channel being
 
 Exporters **must** convert their source data to match SSD's coordinate system, quaternion ordering, and color space if necessary. Importers **must never** convert the data in SSD
 to another coordinate system, quaternion ordering, or color space. If an application requires this, the application can postprocess the deserialized scene itself to convert the data.
+
