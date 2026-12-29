@@ -146,6 +146,7 @@ Implementations of the JSON subspecification **must not** throw the "degenerate 
 when there is extra data appended to the end of the file.
 
 **Footnote:**
+
 "Degenerate file" error is implementation-specific (and thus optional to implement) because some implementations may take advantage of knowing the exact format of an SSD file to copy large chunks of data at once.
 However, it is **heavily** recommended to handle degenerate files when possible and to allow extra data appended to the end of the file.
 
@@ -187,6 +188,7 @@ Under no circumstance should an importer load the meshes. SSD is strictly a desc
 The mesh ID type field **must** be a non-negative integer and at least 8-bits (stricter size restrictions may be placed in subspecifications, but no less than 8-bits).
 
 **Footnote:**
+
 There should be security concerns about path (type 1 and 2) mesh IDs, applications should be careful when loading the file at the resolved path, and importers are **heavily encouraged** to return either a copy of the original unresolved path
 or (preferably) a boolean denoting if the parent-directory operator was used (`../`). Furthermore, applications must always be careful when loading the file even when parent-directory operators aren't used, as they can resolve to symlinks.
 
@@ -256,4 +258,3 @@ Lastly, the RGBA color space in SSD is sRGB-encoded with the alpha channel being
 
 Exporters **must** convert their source data to match SSD's coordinate system, quaternion ordering, and color space if necessary. Importers **must never** convert the data in SSD
 to another coordinate system, quaternion ordering, or color space. If an application requires this, the application can postprocess the deserialized scene itself to convert the data.
-
